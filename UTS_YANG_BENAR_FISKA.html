@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portofolio resmi Fiska — Mahasiswa D3 Manajemen Informatika Universitas Mahaputra Muhammad Yamin (UMMY) dengan fokus Front-End & Pengembangan Web Responsif."
+  />
+  <title>Fiska | Portofolio Mahasiswa D3 Manajemen Informatika UMMY</title>
+  <style>
+    /* ==========================================================================
+       1. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+       ========================================================================== */
+    :root {
+      --warna-utama: #0f2942;        /* Biru Navy Akademik */
+      --warna-utama-gelap: #091a2b;  /* Variasi hover tombol utama */
+      --warna-aksen: #0d9488;        /* Teal / Emerald Modern */
+      --warna-aksen-lembut: #ccfbf1; /* Latar badge aksen */
+      --warna-latar: #f8fafc;        /* Off-white bersih */
+      --warna-permukaan: #ffffff;    /* Latar kartu & modal */
+      --warna-teks: #1e293b;         /* Teks utama kontras tinggi */
+      --warna-teks-sekunder: #475569;/* Teks deskripsi */
+      --warna-batas: #e2e8f0;        /* Garis pembatas halus */
+      --warna-error: #dc2626;        /* Merah validasi error */
+      --warna-error-latar: #fef2f2;
+      --warna-sukses: #047857;       /* Hijau konfirmasi sukses */
+      --warna-sukses-latar: #ecfdf5;
+      --spasi: 1rem;                 /* Unit spasi dasar (16px) */
+      --spasi-xs: calc(var(--spasi) * 0.5);
+      --spasi-sm: calc(var(--spasi) * 0.75);
+      --spasi-md: calc(var(--spasi) * 1.5);
+      --spasi-lg: calc(var(--spasi) * 2.5);
+      --spasi-xl: calc(var(--spasi) * 4);
+      --radius: 0.75rem;
+      --radius-pill: 9999px;
+      --bayangan-kartu: 0 4px 20px -2px rgba(15, 41, 66, 0.08);
+      --bayangan-hover: 0 12px 28px -4px rgba(15, 41, 66, 0.14);
+      --lebar-maks: 1120px;
+      --transisi: 0.22s ease;
+    }
+
+    /* ==========================================================================
+       2. RESET & PENGATURAN DASAR (ANTI OVERFLOW HORIZONTAL)
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: var(--warna-latar);
+      color: var(--warna-teks);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    code,
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    code {
+      background-color: var(--warna-latar);
+      border: 1px solid var(--warna-batas);
+      padding: 0.12rem 0.4rem;
+      border-radius: 0.35rem;
+      font-size: 0.88em;
+      color: var(--warna-utama);
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 0.5rem 0 0;
+      padding: var(--spasi);
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-radius: 0.6rem;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--warna-aksen);
+      outline-offset: 3px;
+    }
+
+    .kontainer {
+      width: 100%;
+      max-width: var(--lebar-maks);
+      margin-inline: auto;
+      padding-inline: var(--spasi);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--spasi);
+      background: var(--warna-utama);
+      color: #ffffff;
+      padding: var(--spasi-sm) var(--spasi);
+      border-radius: var(--radius);
+      font-weight: 600;
+      z-index: 200;
+    }
+
+    .skip-link:focus {
+      left: var(--spasi);
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGASI (FLEXBOX)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--warna-batas);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--spasi-sm);
+      min-height: 4.25rem;
+      padding-block: var(--spasi-xs);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--warna-utama);
+      letter-spacing: -0.02em;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.55rem;
+      background: linear-gradient(135deg, var(--warna-utama), var(--warna-aksen));
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.85rem;
+      background-color: var(--warna-latar);
+      border: 1px solid var(--warna-batas);
+      border-radius: 0.6rem;
+      color: var(--warna-utama);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transisi), border-color var(--transisi);
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--warna-aksen-lembut);
+      border-color: var(--warna-aksen);
+    }
+
+    .nav-utama {
+      width: 100%;
+      display: none;
+    }
+
+    .nav-utama.terbuka {
+      display: block;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: var(--spasi-xs) 0 var(--spasi-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.55rem;
+      font-weight: 600;
+      color: var(--warna-teks-sekunder);
+      transition: background-color var(--transisi), color var(--transisi);
+    }
+
+    .nav-link:hover {
+      background-color: var(--warna-latar);
+      color: var(--warna-utama);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION + BACKGROUND FOTO SLIDE KE KIRI
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-block: var(--spasi-lg) var(--spasi-xl);
+      background:
+        radial-gradient(circle at 90% 15%, rgba(13, 148, 136, 0.12), transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(15, 41, 66, 0.08), transparent 45%),
+        var(--warna-permukaan);
+      border-bottom: 1px solid var(--warna-batas);
+    }
+
+    .hero-bg-slider {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-bg-track {
+      display: flex;
+      width: max-content;
+      height: 100%;
+      animation: slideKiri 32s linear infinite;
+      will-change: transform;
+    }
+
+    .hero-bg-slider:hover .hero-bg-track {
+      animation-play-state: paused;
+    }
+
+    .hero-bg-slide {
+      flex: 0 0 auto;
+      width: min(85vw, 540px);
+      height: 100%;
+      margin-right: 1rem;
+    }
+
+    .hero-bg-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: saturate(0.9) contrast(1.03);
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        105deg,
+        rgba(248, 250, 252, 0.9) 0%,
+        rgba(248, 250, 252, 0.72) 55%,
+        rgba(248, 250, 252, 0.85) 100%
+      );
+    }
+
+    .hero > .kontainer {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes slideKiri {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-track {
+        animation: none;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spasi-lg);
+      align-items: center;
+    }
+
+    .hero-konten {
+      min-width: 0;
+    }
+
+    .kampus-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--warna-aksen-lembut);
+      color: #0f766e;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: var(--spasi);
+    }
+
+    .hero-judul {
+      margin: 0 0 var(--spasi);
+      font-size: clamp(1.75rem, 4.5vw, 2.85rem);
+      line-height: 1.2;
+      color: var(--warna-utama);
+      letter-spacing: -0.025em;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-judul span {
+      color: var(--warna-aksen);
+    }
+
+    .hero-deskripsi {
+      margin: 0 0 var(--spasi-md);
+      font-size: 1.05rem;
+      color: var(--warna-teks-sekunder);
+      max-width: 60ch;
+    }
+
+    .hero-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spasi-sm);
+    }
+
+    .tombol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 0.65rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transisi), background-color var(--transisi),
+        border-color var(--transisi), box-shadow var(--transisi);
+    }
+
+    .tombol:hover {
+      transform: translateY(-2px);
+    }
+
+    .tombol-utama {
+      background-color: var(--warna-utama);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(15, 41, 66, 0.35);
+    }
+
+    .tombol-utama:hover {
+      background-color: var(--warna-utama-gelap);
+    }
+
+    .tombol-sekunder {
+      background-color: var(--warna-permukaan);
+      color: var(--warna-utama);
+      border-color: var(--warna-batas);
+    }
+
+    .tombol-sekunder:hover {
+      border-color: var(--warna-utama);
+      background-color: var(--warna-latar);
+    }
+
+    .hero-kartu-profil {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-batas);
+      border-radius: var(--radius);
+      padding: var(--spasi-md);
+      box-shadow: var(--bayangan-kartu);
+      min-width: 0;
+    }
+
+    .profil-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spasi);
+      margin-bottom: var(--spasi);
+    }
+
+    .profil-avatar {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--warna-aksen);
+      flex-shrink: 0;
+      background-color: var(--warna-latar);
+    }
+
+    .profil-meta {
+      min-width: 0;
+    }
+
+    .profil-meta h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--warna-utama);
+    }
+
+    .profil-meta p {
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .profil-statistik {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spasi-sm);
+      padding-top: var(--spasi);
+      border-top: 1px solid var(--warna-batas);
+    }
+
+    .stat-item {
+      background-color: var(--warna-latar);
+      padding: 0.75rem;
+      border-radius: 0.6rem;
+      min-width: 0;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .stat-nilai {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--warna-utama);
+      overflow-wrap: anywhere;
+    }
+
+    /* ==========================================================================
+       5. SECTION UMUM, TENTANG, KEAHLIAN & JAWABAN UTS
+       ========================================================================== */
+    .bagian {
+      padding-block: var(--spasi-xl);
+    }
+
+    .bagian-putih {
+      background-color: var(--warna-permukaan);
+      border-block: 1px solid var(--warna-batas);
+    }
+
+    .bagian-header {
+      margin-bottom: var(--spasi-lg);
+      max-width: 65ch;
+    }
+
+    .bagian-label {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warna-aksen);
+      margin-bottom: 0.35rem;
+    }
+
+    .bagian-judul {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: var(--warna-utama);
+      line-height: 1.25;
+    }
+
+    .bagian-subjudul {
+      margin: 0;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .tentang-keahlian-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spasi-lg);
+    }
+
+    .panel-info {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-batas);
+      border-radius: var(--radius);
+      padding: var(--spasi-md);
+      box-shadow: var(--bayangan-kartu);
+      min-width: 0;
+    }
+
+    .panel-info h3 {
+      margin-top: 0;
+      margin-bottom: var(--spasi-sm);
+      color: var(--warna-utama);
+      font-size: 1.2rem;
+    }
+
+    .panel-info h4 {
+      margin: var(--spasi) 0 0.4rem;
+      color: var(--warna-utama);
+      font-size: 1rem;
+    }
+
+    .panel-info ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .panel-info li + li {
+      margin-top: 0.5rem;
+    }
+
+    .panel-kode-penuh {
+      margin-top: var(--spasi-lg);
+    }
+
+    .daftar-keahlian {
+      list-style: none;
+      margin: var(--spasi) 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tag-keahlian {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      background-color: var(--warna-latar);
+      border: 1px solid var(--warna-batas);
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--warna-utama);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: border-color var(--transisi), background-color var(--transisi),
+        transform var(--transisi);
+    }
+
+    .tag-keahlian:hover {
+      border-color: var(--warna-aksen);
+      background-color: var(--warna-aksen-lembut);
+      transform: translateY(-1px);
+    }
+
+    .titik-aksen {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background-color: var(--warna-aksen);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. GALERI PROYEK (FLEXBOX FILTER + CSS GRID KARTU)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: var(--spasi-md);
+    }
+
+    .tombol-filter {
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--warna-batas);
+      background-color: var(--warna-permukaan);
+      color: var(--warna-teks-sekunder);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transisi), color var(--transisi),
+        border-color var(--transisi);
+    }
+
+    .tombol-filter:hover {
+      border-color: var(--warna-utama);
+      color: var(--warna-utama);
+    }
+
+    .tombol-filter[aria-pressed="true"] {
+      background-color: var(--warna-utama);
+      border-color: var(--warna-utama);
+      color: #ffffff;
+    }
+
+    .grid-proyek {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spasi-md);
+    }
+
+    .kartu-proyek {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-batas);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--bayangan-kartu);
+      min-width: 0;
+      transition: transform var(--transisi), box-shadow var(--transisi),
+        border-color var(--transisi);
+    }
+
+    .kartu-proyek:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--bayangan-hover);
+      border-color: var(--warna-aksen);
+    }
+
+    .kartu-proyek[hidden] {
+      display: none;
+    }
+
+    .kartu-gambar-bungkus {
+      background-color: #e2e8f0;
+      border-bottom: 1px solid var(--warna-batas);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .kartu-gambar-bungkus img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .kartu-isi {
+      padding: var(--spasi-md);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .kartu-kategori {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--warna-aksen-lembut);
+      color: #0f766e;
+    }
+
+    .kartu-judul {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--warna-utama);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .kartu-ringkasan {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .kartu-ringkasan strong {
+      color: var(--warna-teks);
+    }
+
+    .stack-list {
+      list-style: none;
+      margin: auto 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .stack-item {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.45rem;
+      background-color: var(--warna-latar);
+      border: 1px solid var(--warna-batas);
+      color: var(--warna-teks-sekunder);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .kartu-aksi {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--warna-batas);
+    }
+
+    .tombol-detail {
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.55rem;
+      border: none;
+      background-color: var(--warna-utama);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transisi);
+    }
+
+    .tombol-detail:hover {
+      background-color: var(--warna-aksen);
+    }
+
+    .tautan-proyek-grup {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .tautan-eksternal {
+      color: var(--warna-utama);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--transisi);
+    }
+
+    .tautan-eksternal:hover {
+      color: var(--warna-aksen);
+    }
+
+    .pesan-kosong {
+      margin-top: var(--spasi);
+      padding: var(--spasi-lg);
+      text-align: center;
+      background-color: var(--warna-permukaan);
+      border: 1.5px dashed var(--warna-batas);
+      border-radius: var(--radius);
+      color: var(--warna-teks-sekunder);
+    }
+
+    .pesan-kosong[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       7. MODAL DETAIL PROYEK
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(9, 26, 43, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spasi);
+      z-index: 300;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--warna-permukaan);
+      border-radius: var(--radius);
+      border: 1px solid var(--warna-batas);
+      box-shadow: 0 24px 48px -12px rgba(9, 26, 43, 0.35);
+      padding: var(--spasi-md);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spasi);
+      padding-bottom: var(--spasi-sm);
+      border-bottom: 1px solid var(--warna-batas);
+      margin-bottom: var(--spasi);
+    }
+
+    .modal-judul {
+      margin: 0.3rem 0 0;
+      font-size: 1.3rem;
+      color: var(--warna-utama);
+      overflow-wrap: anywhere;
+    }
+
+    .tombol-tutup-modal {
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--warna-batas);
+      background-color: var(--warna-latar);
+      color: var(--warna-utama);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--transisi), border-color var(--transisi);
+    }
+
+    .tombol-tutup-modal:hover {
+      background-color: var(--warna-error-latar);
+      border-color: var(--warna-error);
+      color: var(--warna-error);
+    }
+
+    .modal-blok {
+      margin-bottom: var(--spasi);
+    }
+
+    .modal-blok h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.95rem;
+      color: var(--warna-utama);
+    }
+
+    .modal-blok p,
+    .modal-blok ul {
+      margin: 0;
+      color: var(--warna-teks-sekunder);
+      font-size: 0.95rem;
+    }
+
+    .modal-blok ul {
+      padding-left: 1.25rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--spasi-sm);
+      padding-top: var(--spasi);
+      border-top: 1px solid var(--warna-batas);
+      margin-top: var(--spasi-md);
+    }
+
+    /* ==========================================================================
+       8. KONTAK & FORMULIR VALIDASI
+       ========================================================================== */
+    .kontak-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spasi-lg);
+    }
+
+    .formulir-kontak {
+      background-color: var(--warna-permukaan);
+      border: 1px solid var(--warna-batas);
+      border-radius: var(--radius);
+      padding: var(--spasi-md);
+      box-shadow: var(--bayangan-kartu);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spasi);
+      min-width: 0;
+    }
+
+    .grup-input {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .grup-input label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--warna-utama);
+    }
+
+    .kontrol-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.55rem;
+      border: 1.5px solid var(--warna-batas);
+      background-color: var(--warna-latar);
+      transition: border-color var(--transisi), background-color var(--transisi);
+    }
+
+    .kontrol-input:hover {
+      border-color: #94a3b8;
+    }
+
+    .kontrol-input:focus {
+      background-color: var(--warna-permukaan);
+      border-color: var(--warna-aksen);
+    }
+
+    .kontrol-input[aria-invalid="true"] {
+      border-color: var(--warna-error);
+      background-color: var(--warna-error-latar);
+    }
+
+    .pesan-error-field {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--warna-error);
+      min-height: 1.15rem;
+    }
+
+    .notifikasi-form {
+      padding: 0.85rem 1rem;
+      border-radius: 0.6rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .notifikasi-form[hidden] {
+      display: none;
+    }
+
+    .notifikasi-sukses {
+      background-color: var(--warna-sukses-latar);
+      border: 1px solid #6ee7b7;
+      color: var(--warna-sukses);
+    }
+
+    .notifikasi-galat {
+      background-color: var(--warna-error-latar);
+      border: 1px solid #fca5a5;
+      color: var(--warna-error);
+    }
+
+    .daftar-kontak-info {
+      list-style: none;
+      margin: var(--spasi) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .daftar-kontak-info li {
+      padding: 0.85rem;
+      background-color: var(--warna-latar);
+      border-radius: 0.6rem;
+      border: 1px solid var(--warna-batas);
+      overflow-wrap: anywhere;
+    }
+
+    .daftar-kontak-info span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--warna-teks-sekunder);
+    }
+
+    .daftar-kontak-info strong,
+    .daftar-kontak-info a {
+      color: var(--warna-utama);
+      font-weight: 600;
+    }
+
+    .daftar-kontak-info a:hover {
+      color: var(--warna-aksen);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--warna-utama);
+      color: #e2e8f0;
+      padding-block: var(--spasi-lg);
+      margin-top: var(--spasi-lg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spasi);
+    }
+
+    .footer-tautan {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spasi);
+    }
+
+    .footer-tautan a {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.45rem;
+      transition: background-color var(--transisi), color var(--transisi);
+    }
+
+    .footer-tautan a:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--warna-aksen-lembut);
+    }
+
+    /* ==========================================================================
+       10. MEDIA QUERIES RESPONSIF (360px - 480px & 768px / 1024px+)
+       ========================================================================== */
+    @media (max-width: 480px) {
+      :root {
+        --spasi: 0.95rem;
+      }
+
+      .hero-aksi .tombol,
+      .kartu-aksi .tombol-detail {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-utama {
+        display: block;
+        width: auto;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        align-items: center;
+        padding: 0;
+        gap: 0.35rem;
+      }
+
+      .tentang-keahlian-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-proyek {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kontak-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+
+      .grid-proyek {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- ========================================================================
+       HEADER & NAVIGASI UTAMA
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="kontainer header-inner">
+      <a href="#beranda" class="brand-logo" aria-label="Beranda Portofolio Fiska D3 Manajemen Informatika UMMY">
+        <span class="brand-badge" aria-hidden="true">MI</span>
+        <span>Fiska.dev</span>
+      </a>
+      <button
+        type="button"
+        id="menuToggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Buka menu navigasi"
+      >
+        <span aria-hidden="true">&#9776;</span>
+        <span>Menu</span>
+      </button>
+      <nav id="navMenu" class="nav-utama" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li><a href="#keahlian" class="nav-link">Keahlian</a></li>
+          <li><a href="#proyek" class="nav-link">Proyek</a></li>
+          <li><a href="#jawaban-bagian-1" class="nav-link">Soal 1</a></li>
+          <li><a href="#jawaban-bagian-2" class="nav-link">Soal 2</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="konten-utama">
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero" aria-labelledby="hero-heading">
+      <!-- Background Foto Animasi Geser ke Kiri -->
+      <div class="hero-bg-slider" aria-hidden="true">
+        <div class="hero-bg-track" id="heroBgTrack">
+          <div class="hero-bg-slide">
+            <img src="SAYA.jpeg" alt="" />
+          </div>
+          <div class="hero-bg-slide">
+            <img src="fantasi.webp" alt="" />
+          </div>
+          <div class="hero-bg-slide">
+            <img src="SAYA.jpeg" alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+      <div class="kontainer hero-grid">
+        <div class="hero-konten">
+          <div class="kampus-pill">
+            <span>D3 Manajemen Informatika &bull; Universitas Mahaputra Muhammad Yamin (UMMY)</span>
+          </div>
+          <h1 id="hero-heading" class="hero-judul">
+            Membangun Antarmuka Web <span>Responsif, Semantik &amp; Aksesibel</span>
+          </h1>
+          <p class="hero-deskripsi">
+            Halo, saya <strong>Fiska</strong>, mahasiswa Program Studi D3 Manajemen Informatika UMMY Solok dengan fokus pada pengembangan <em>Front-End Web</em>, sistem informasi berbasis web, dan integrasi antarmuka pemantauan data yang bersih serta mudah digunakan di berbagai ukuran layar.
+          </p>
+          <div class="hero-aksi">
+            <a href="#proyek" class="tombol tombol-utama">Lihat Galeri Proyek</a>
+            <a href="#kontak" class="tombol tombol-sekunder">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <aside class="hero-kartu-profil" aria-label="Ringkasan Profil Mahasiswa">
+          <div class="profil-header">
+            <img
+              class="profil-avatar"
+              src="SAYA.jpeg"
+              alt="Foto profil Fiska, mahasiswa D3 Manajemen Informatika UMMY"
+              width="144"
+              height="144"
+            />
+            <div class="profil-meta">
+              <h2>Fiska</h2>
+              <p>Mahasiswa D3 Manajemen Informatika</p>
+              <p>Universitas Mahaputra Muhammad Yamin</p>
+            </div>
+          </div>
+          <div class="profil-statistik">
+            <div class="stat-item">
+              <span class="stat-label">Fokus Utama</span>
+              <span class="stat-nilai">Front-End &amp; Web Dev</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Domisili Kampus</span>
+              <span class="stat-nilai">Kota Solok, Sumbar</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Standar Kode</span>
+              <span class="stat-nilai">HTML5, CSS3, ES6+</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Status</span>
+              <span class="stat-nilai">Terbuka Magang / Proyek</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TENTANG & KEAHLIAN -->
+    <section id="tentang" class="bagian" aria-labelledby="judul-tentang">
+      <div class="kontainer">
+        <div class="bagian-header">
+          <span class="bagian-label">Profil &amp; Kompetensi</span>
+          <h2 id="judul-tentang" class="bagian-judul">Tentang Saya &amp; Keahlian Teknis</h2>
+          <p class="bagian-subjudul">
+            Menggabungkan pemahaman analisis sistem informasi dari perkuliahan D3 Manajemen Informatika dengan praktik rekayasa antarmuka web modern.
+          </p>
+        </div>
+        <div class="tentang-keahlian-grid">
+          <div class="panel-info">
+            <h3>Ringkasan Profil Akademik</h3>
+            <p>
+              Sebagai mahasiswa D3 Manajemen Informatika di <strong>Universitas Mahaputra Muhammad Yamin (UMMY)</strong>, saya terbiasa merancang solusi perangkat lunak yang berangkat dari kebutuhan pengguna nyata—mulai dari digitalisasi pencatatan transaksi UMKM hingga antarmuka pemantauan sensor secara <em>real-time</em>.
+            </p>
+            <p>
+              Saya mengutamakan struktur HTML semantik, tata letak CSS adaptif tanpa <em>overflow</em> di perangkat seluler, serta kode JavaScript terstruktur yang ramah aksesibilitas.
+            </p>
+          </div>
+          <section id="keahlian" class="panel-info" aria-labelledby="judul-keahlian">
+            <h3 id="judul-keahlian">Daftar Keahlian &amp; Teknologi</h3>
+            <p>Teknologi inti yang saya gunakan dalam pengembangan aplikasi web:</p>
+            <ul class="daftar-keahlian">
+              <li class="tag-keahlian"><span class="titik-aksen" aria-hidden="true"></span>HTML5 Semantik &amp; ARIA</li>
+              <li class="tag-keahlian"><span class="titik-aksen" aria-hidden="true"></span>CSS3 Flexbox &amp; CSS Grid</li>
+              <li class="tag-keahlian"><span class="titik-aksen" aria-hidden="true"></span>JavaScript DOM &amp; ES6+</li>
+              <li class="tag-keahlian"><span class="titik-aksen" aria-hidden="true"></span>Responsive Web Design</li>
+              <li class="tag-keahlian"><span class="titik-aksen" aria-hidden="true"></span>Git &amp; GitHub Workflow</li>
+              <li class="tag-keahlian"><span class="titik-aksen" aria-hidden="true"></span>SQL &amp; Perancangan Basis Data</li>
+              <li class="tag-keahlian"><span class="titik-aksen" aria-hidden="true"></span>Integrasi REST API &amp; IoT Web</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI PROYEK -->
+    <section id="proyek" class="bagian bagian-putih" aria-labelledby="judul-proyek">
+      <div class="kontainer">
+        <div class="bagian-header">
+          <span class="bagian-label">Karya Pilihan</span>
+          <h2 id="judul-proyek" class="bagian-judul">Galeri Proyek Mahasiswa</h2>
+          <p class="bagian-subjudul">
+            Pilih kategori di bawah ini untuk menyaring proyek berdasarkan fokus teknologi, atau klik tombol detail untuk membaca studi kasus lengkapnya.
+          </p>
+        </div>
+
+        <!-- Barisan Tombol Filter Kategori (Flexbox) -->
+        <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
+          <button type="button" class="tombol-filter" data-filter="semua" aria-pressed="true">
+            Semua Proyek
+          </button>
+          <button type="button" class="tombol-filter" data-filter="html-css" aria-pressed="false">
+            HTML/CSS
+          </button>
+          <button type="button" class="tombol-filter" data-filter="javascript" aria-pressed="false">
+            JavaScript
+          </button>
+          <button type="button" class="tombol-filter" data-filter="iot-web" aria-pressed="false">
+            Web &amp; IoT
+          </button>
+          <button type="button" class="tombol-filter" data-filter="mobile-native" aria-pressed="false">
+            Mobile Native
+          </button>
+        </div>
+
+        <!-- Grid Kartu Proyek (<article>) -->
+        <div id="gridProyek" class="grid-proyek">
+          <!-- Proyek 1 -->
+          <article class="kartu-proyek" data-kategori="iot-web javascript" data-proyek-id="kandang-iot">
+            <div class="kartu-gambar-bungkus">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%230f2942'/%3E%3Crect x='40' y='40' width='560' height='280' rx='18' fill='%23163859'/%3E%3Ccircle cx='150' cy='150' r='52' fill='%230d9488' opacity='0.25'/%3E%3Ccircle cx='150' cy='150' r='36' fill='%230d9488'/%3E%3Ctext x='150' y='157' font-family='sans-serif' font-size='20' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E28.5%C2%B0C%3C/text%3E%3Crect x='240' y='105' width='310' height='24' rx='8' fill='%23ccfbf1'/%3E%3Crect x='240' y='148' width='230' height='16' rx='6' fill='%2394a3b8'/%3E%3Crect x='240' y='182' width='270' height='16' rx='6' fill='%2394a3b8'/%3E%3Cpath d='M80 270 L180 235 L280 250 L380 215 L540 225' fill='none' stroke='%232dd4bf' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
+                alt="Antarmuka Dashboard Web Sistem Monitoring Kandang Ayam Pintar menampilkan indikator suhu 28.5 derajat Celsius dan grafik sensor"
+              />
+            </div>
+            <div class="kartu-isi">
+              <span class="kartu-kategori">Web &amp; IoT</span>
+              <h3 class="kartu-judul">Dashboard Monitoring Kandang Ayam Pintar IoT</h3>
+              <p class="kartu-ringkasan">
+                <strong>Masalah:</strong> Pemantauan suhu, kelembapan, dan kadar amonia kandang masih manual sehingga lambat mendeteksi stres panas.
+              </p>
+              <p class="kartu-ringkasan">
+                <strong>Solusi:</strong> Antarmuka web responsif untuk memvisualisasikan data sensor ESP32 secara berkala beserta peringatan ambang batas.
+              </p>
+              <ul class="stack-list" aria-label="Teknologi proyek">
+                <li class="stack-item">HTML5</li>
+                <li class="stack-item">CSS Grid</li>
+                <li class="stack-item">JavaScript Fetch</li>
+                <li class="stack-item">ESP32 JSON</li>
+              </ul>
+              <div class="kartu-aksi">
+                <button type="button" class="tombol-detail" data-buka-modal="kandang-iot">
+                  Lihat Detail
+                </button>
+                <div class="tautan-proyek-grup">
+                  <a href="#proyek" class="tautan-eksternal" data-buka-modal="kandang-iot">Demo</a>
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="tautan-eksternal">Kode</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyek 2 -->
+          <article class="kartu-proyek" data-kategori="javascript" data-proyek-id="kasir-inventori">
+            <div class="kartu-gambar-bungkus">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%230d9488'/%3E%3Crect x='44' y='42' width='552' height='276' rx='18' fill='%23ffffff'/%3E%3Crect x='76' y='78' width='220' height='24' rx='6' fill='%230f2942'/%3E%3Crect x='76' y='122' width='300' height='18' rx='5' fill='%23cbd5e1'/%3E%3Crect x='76' y='156' width='270' height='18' rx='5' fill='%23cbd5e1'/%3E%3Crect x='76' y='190' width='290' height='18' rx='5' fill='%23cbd5e1'/%3E%3Crect x='415' y='78' width='145' height='200' rx='12' fill='%23f1f5f9'/%3E%3Crect x='432' y='224' width='111' height='36' rx='8' fill='%230f2942'/%3E%3C/svg%3E"
+                alt="Tampilan Aplikasi Kasir dan Inventori Toko Sederhana dengan daftar belanja dan panel ringkasan pembayaran"
+              />
+            </div>
+            <div class="kartu-isi">
+              <span class="kartu-kategori">JavaScript</span>
+              <h3 class="kartu-judul">Aplikasi Kasir &amp; Inventori Toko Sederhana</h3>
+              <p class="kartu-ringkasan">
+                <strong>Masalah:</strong> Pencatatan penjualan harian dan sisa stok barang di toko kelontong sering selisih akibat pembukuan kertas.
+              </p>
+              <p class="kartu-ringkasan">
+                <strong>Solusi:</strong> Aplikasi kasir berbasis browser dengan perhitungan keranjang otomatis, pengurangan stok, dan penyimpanan lokal.
+              </p>
+              <ul class="stack-list" aria-label="Teknologi proyek">
+                <li class="stack-item">JavaScript DOM</li>
+                <li class="stack-item">LocalStorage</li>
+                <li class="stack-item">CSS Flexbox</li>
+                <li class="stack-item">SQL Schema</li>
+              </ul>
+              <div class="kartu-aksi">
+                <button type="button" class="tombol-detail" data-buka-modal="kasir-inventori">
+                  Lihat Detail
+                </button>
+                <div class="tautan-proyek-grup">
+                  <a href="#proyek" class="tautan-eksternal" data-buka-modal="kasir-inventori">Demo</a>
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="tautan-eksternal">Kode</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyek 3 -->
+          <article class="kartu-proyek" data-kategori="html-css" data-proyek-id="katalog-umkm">
+            <div class="kartu-gambar-bungkus">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%231e293b'/%3E%3Crect x='48' y='44' width='544' height='272' rx='18' fill='%23f8fafc'/%3E%3Crect x='80' y='76' width='480' height='74' rx='12' fill='%23ccfbf1'/%3E%3Crect x='80' y='172' width='146' height='112' rx='10' fill='%230f2942'/%3E%3Crect x='247' y='172' width='146' height='112' rx='10' fill='%230d9488'/%3E%3Crect x='414' y='172' width='146' height='112' rx='10' fill='%23334155'/%3E%3C/svg%3E"
+                alt="Desain Landing Page Profil UMKM dan Katalog Produk Lokal Solok dengan susunan grid tiga kartu produk"
+              />
+            </div>
+            <div class="kartu-isi">
+              <span class="kartu-kategori">HTML/CSS</span>
+              <h3 class="kartu-judul">Landing Page Profil UMKM &amp; Katalog Produk</h3>
+              <p class="kartu-ringkasan">
+                <strong>Masalah:</strong> Pelaku UMKM kuliner lokal belum memiliki halaman informasi produk yang rapi dan mudah dibagikan lewat tautan.
+              </p>
+              <p class="kartu-ringkasan">
+                <strong>Solusi:</strong> Halaman profil ringan berarsitektur semantik dengan katalog responsif dan tombol pemesanan langsung ke WhatsApp.
+              </p>
+              <ul class="stack-list" aria-label="Teknologi proyek">
+                <li class="stack-item">HTML5 Semantik</li>
+                <li class="stack-item">CSS Custom Props</li>
+                <li class="stack-item">CSS Grid</li>
+                <li class="stack-item">Aksesibilitas</li>
+              </ul>
+              <div class="kartu-aksi">
+                <button type="button" class="tombol-detail" data-buka-modal="katalog-umkm">
+                  Lihat Detail
+                </button>
+                <div class="tautan-proyek-grup">
+                  <a href="#proyek" class="tautan-eksternal" data-buka-modal="katalog-umkm">Demo</a>
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="tautan-eksternal">Kode</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Pesan Kosong Dinamis saat Filter Tidak Menemukan Proyek -->
+        <div id="pesanKosong" class="pesan-kosong" role="status" aria-live="polite" hidden>
+          <p><strong>Belum ada proyek pada kategori ini.</strong></p>
+          <p>Silakan pilih kategori lain atau tekan tombol <em>Semua Proyek</em> untuk melihat seluruh karya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BAGIAN I — SOAL 1: EVALUASI STRUKTUR SEMANTIK, AKSESIBILITAS & TATA LETAK
+         ====================================================================== -->
+    <section id="jawaban-bagian-1" class="bagian" aria-labelledby="judul-jawaban-1">
+      <div class="kontainer">
+        <div class="bagian-header">
+          <span class="bagian-label">Bagian I &bull; Soal 1</span>
+          <h2 id="judul-jawaban-1" class="bagian-judul">Evaluasi Struktur Semantik, Aksesibilitas &amp; Tata Letak Portofolio</h2>
+          <p class="bagian-subjudul">
+            Analisis struktur semantik, aksesibilitas, serta tata letak responsif (360px) pada halaman portofolio.
+          </p>
+        </div>
+
+        <div class="tentang-keahlian-grid">
+          <article class="panel-info">
+            <h3>1. Dampak Mengganti &lt;article class="kartu-proyek"&gt; dan &lt;nav&gt; Menjadi &lt;div&gt;</h3>
+            <p>
+              Mengganti elemen semantik menjadi <code>&lt;div&gt;</code> menghilangkan makna struktural bawaan di DOM
+              dan <em>accessibility tree</em>, sehingga menyulitkan pembacaan oleh <em>screen reader</em>,
+              <em>assistive technology</em>, maupun mesin pencari.
+            </p>
+            <ul>
+              <li>
+                <strong>Dampak pada &lt;nav&gt;:</strong> Elemen <code>&lt;nav&gt;</code> secara otomatis terekspos
+                sebagai <em>landmark</em> navigasi (<code>role="navigation"</code>). Pengguna <em>screen reader</em> dapat
+                melompat langsung ke menu navigasi atau membedakan daftar tautan utama dari tautan di
+                <code>&lt;footer&gt;</code>. Jika diganti <code>&lt;div&gt;</code>, konteks navigasi utama hilang dan
+                tautan terlihat seperti sekumpulan link biasa.
+              </li>
+              <li>
+                <strong>Dampak pada &lt;article class="kartu-proyek"&gt;:</strong> Elemen <code>&lt;article&gt;</code>
+                menandakan komponen konten mandiri yang masuk akal jika berdiri sendiri (seperti tiap item proyek
+                lengkap dengan judul, deskripsi, dan tautan). Mengubahnya menjadi <code>&lt;div&gt;</code> meratakan
+                hierarki dokumen dan mengurangi kejelasan batas antar-item proyek saat dinavigasi dengan
+                <em>screen reader</em> atau diindeks secara semantik.
+              </li>
+            </ul>
+          </article>
+
+          <article class="panel-info">
+            <h3>2. Sinergi Custom Properties, Flexbox, Grid, dan Pencegahan Overflow (360px)</h3>
+            <ul>
+              <li>
+                <strong>CSS Custom Properties (<code>--warna-utama</code>, <code>--spasi</code>, <code>--radius</code>):</strong>
+                Menjadi <em>single source of truth</em> untuk warna, jarak (<em>padding</em>/<em>gap</em>), dan lengkungan
+                sudut. Perubahan tema atau penyesuaian <em>spacing</em> di layar kecil (<code>360px</code>) cukup dilakukan
+                pada variabel agar seluruh komponen tetap konsisten.
+              </li>
+              <li>
+                <strong>Flexbox pada Navigasi &amp; Tag Keahlian:</strong> Mengatur elemen satu dimensi secara adaptif.
+                Dengan <code>flex-wrap: wrap</code> dan <code>gap</code>, daftar tautan atau tag teknologi otomatis turun
+                ke baris baru alih-alih memaksa lebar melebihi <code>360px</code>.
+              </li>
+              <li>
+                <strong>CSS Grid pada Galeri &lt;article&gt;:</strong> Mengatur tata letak dua dimensi kartu proyek secara
+                rapi dengan <code>gap</code> yang seragam. Pada lebar <code>360px</code>, kolom dapat dibuat satu kolom
+                penuh (<code>1fr</code>) atau <code>auto-fit</code> dengan batas minimum aman agar kartu tidak saling
+                menabrak atau melebar keluar <em>viewport</em>.
+              </li>
+            </ul>
+
+            <h4>Peran min-width: 0 dan minmax(0, 1fr)</h4>
+            <p>
+              Secara bawaan, item Flex memiliki <code>min-width: auto</code> dan track Grid <code>minmax(auto, 1fr)</code>.
+              Artinya, item tidak akan menyusut lebih kecil dari ukuran konten intrinsiknya—misalnya nama teknologi tanpa
+              spasi atau judul proyek/URL panjang. Akibatnya, teks mendorong item keluar dari wadah dan memicu
+              <em>horizontal overflow</em> di <code>360px</code>.
+            </p>
+            <ul>
+              <li>
+                <strong><code>min-width: 0</code> (pada item Flex/Grid):</strong> Mengizinkan item menyusut melewati ukuran
+                konten intrinsiknya sehingga properti seperti <code>overflow-wrap: anywhere</code> /
+                <code>word-break: break-word</code> atau <code>text-overflow: ellipsis</code> dapat bekerja.
+              </li>
+              <li>
+                <strong><code>minmax(0, 1fr)</code> (pada track CSS Grid):</strong> Menetapkan batas minimum track kolom ke
+                <code>0</code> (bukan <code>auto</code>), sehingga track Grid tetap patuh pada lebar kontainer yang
+                tersedia dan memaksa isi di dalamnya menyesuaikan diri atau membungkus teks tanpa melebarkan grid.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BAGIAN II: DEBUGGING MENDALAM PORTOFOLIO INTERAKTIF GAGAL BERJALAN
+         ====================================================================== -->
+    <section id="jawaban-bagian-2" class="bagian bagian-putih" aria-labelledby="judul-jawaban-2">
+      <div class="kontainer">
+        <div class="bagian-header">
+          <span class="bagian-label">Bagian II &bull; Debugging</span>
+          <h2 id="judul-jawaban-2" class="bagian-judul">Identifikasi 6 Bug &amp; Kode Perbaikan Portofolio Interaktif</h2>
+          <p class="bagian-subjudul">
+            Diagnosis 6 bug spesifik pada navigasi mobile, filter kategori, dan validasi formulir kontak beserta kode perbaikan yang bersih dan fungsional.
+          </p>
+        </div>
+
+        <article class="panel-info">
+          <h3>1. Identifikasi 6 Bug pada Kode</h3>
+          <ul>
+            <li>
+              <strong>Ketidakcocokan <code>id</code> input nama (<code>nama-pengirim</code> vs <code>namaPengirim</code>) dan atribut <code>for</code>:</strong>
+              Pada HTML, <code>&lt;label for="namaPengirim"&gt;</code> menunjuk ke <code>id="namaPengirim"</code>, tetapi elemen <code>&lt;input&gt;</code> memakai <code>id="nama-pengirim"</code>. Akibatnya relasi label-input terputus, dan <code>document.getElementById("namaPengirim")</code> di JS mengembalikan <code>null</code> sehingga akses <code>.value</code> memicu error (<code>Cannot read properties of null</code>).
+            </li>
+            <li>
+              <strong>Hilangnya <code>e.preventDefault()</code> pada event <code>submit</code> formulir:</strong>
+              Saat tombol kirim ditekan, halaman melakukan <em>reload</em> bawaan <em>form submit</em>, sehingga pesan sukses/error pada <code>#statusKontak</code> langsung hilang sebelum sempat dibaca pengguna.
+            </li>
+            <li>
+              <strong>Penyaringan kategori <em>case-sensitive</em> (<code>"javascript"</code> vs <code>"JavaScript"</code>):</strong>
+              Tombol filter memakai <code>data-kategori="javascript"</code>, sedangkan data proyek memakai <code>kategori: "JavaScript"</code>. Perbandingan <code>===</code> menghasilkan <code>false</code> sehingga proyek JavaScript tidak tampil.
+            </li>
+            <li>
+              <strong>Filter <code>"Semua"</code> tidak menampilkan seluruh proyek:</strong>
+              Kode menyaring <code>item.kategori === "Semua"</code>, padahal tidak ada item yang memiliki kategori <code>"Semua"</code>. Saat tombol Semua diklik, hasil saringan kosong.
+            </li>
+            <li>
+              <strong>Tidak ada validasi format email:</strong>
+              Input <code>type="email"</code> tanpa validasi tambahan di JS (misalnya regex email atau <code>checkValidity()</code>) masih bisa memicu pengiriman tidak sesuai jika format teks bukan alamat email yang wajar.
+            </li>
+            <li>
+              <strong>Tidak ada batasan panjang minimum pesan (serta konsistensi tipe atribut <code>aria-expanded</code>):</strong>
+              Kolom pesan hanya dicek <code>!pesan</code> (tidak kosong), sehingga input 1–2 karakter yang tidak bermakna tetap dianggap valid. Selain itu, <code>navUtama.classList.contains("aktif")</code> mengembalikan <em>boolean</em>, yang lebih rapi dan eksplisit jika dikonversi ke string (<code>String(...)</code>).
+            </li>
+          </ul>
+        </article>
+
+        <article class="panel-info panel-kode-penuh">
+          <h3>2. Kode Perbaikan Bersih &amp; Fungsional</h3>
+          <pre><code>&lt;header class="site-header"&gt;
+  &lt;a href="#hero" class="brand"&gt;Fiska | D3 MI UMMY&lt;/a&gt;
+  &lt;button id="btnMenu" type="button" aria-expanded="false" aria-controls="navUtama"&gt;Menu&lt;/button&gt;
+  &lt;nav id="navUtama" class="nav-links" aria-label="Navigasi Utama"&gt;
+    &lt;a href="#tentang"&gt;Tentang&lt;/a&gt;
+    &lt;a href="#proyek"&gt;Proyek&lt;/a&gt;
+    &lt;a href="#kontak"&gt;Kontak&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section id="proyek"&gt;
+    &lt;div class="filter-bar" role="group" aria-label="Filter Proyek"&gt;
+      &lt;button type="button" class="filter-btn" data-kategori="Semua" aria-pressed="true"&gt;Semua&lt;/button&gt;
+      &lt;button type="button" class="filter-btn" data-kategori="javascript" aria-pressed="false"&gt;JavaScript&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id="daftarProyek" class="grid-proyek"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id="kontak"&gt;
+    &lt;form id="formKontak" novalidate&gt;
+      &lt;label for="namaPengirim"&gt;Nama&lt;/label&gt;
+      &lt;input type="text" id="namaPengirim" name="nama" required&gt;
+
+      &lt;label for="emailPengirim"&gt;Email&lt;/label&gt;
+      &lt;input type="email" id="emailPengirim" name="email" required&gt;
+
+      &lt;label for="pesanPengirim"&gt;Pesan&lt;/label&gt;
+      &lt;textarea id="pesanPengirim" name="pesan" rows="4" required&gt;&lt;/textarea&gt;
+
+      &lt;button type="submit"&gt;Kirim Pesan&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;p id="statusKontak" role="status" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+  // 1. Toggle Navigasi Mobile
+  const btnMenu = document.getElementById("btnMenu");
+  const navUtama = document.getElementById("navUtama");
+
+  btnMenu.addEventListener("click", () =&gt; {
+    const aktif = navUtama.classList.toggle("aktif");
+    btnMenu.setAttribute("aria-expanded", String(aktif));
+  });
+
+  // 2. State &amp; Render Filter Proyek
+  const dataProyek = [
+    { judul: "Inventaris Gudang", kategori: "JavaScript" },
+    { judul: "Profil Kampus", kategori: "HTML/CSS" }
+  ];
+
+  const daftarProyek = document.getElementById("daftarProyek");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+
+  function renderProyek(kategoriDipilih) {
+    const target = kategoriDipilih.trim().toLowerCase();
+    const hasil =
+      target === "semua"
+        ? dataProyek
+        : dataProyek.filter((item) =&gt; item.kategori.toLowerCase() === target);
+
+    if (hasil.length === 0) {
+      daftarProyek.innerHTML = `&lt;p class="status-kosong"&gt;Tidak ada proyek pada kategori ini.&lt;/p&gt;`;
+      return;
+    }
+
+    daftarProyek.innerHTML = hasil
+      .map(
+        (d) =&gt; `
+        &lt;article&gt;
+          &lt;h3&gt;${d.judul}&lt;/h3&gt;
+          &lt;p&gt;Kategori: ${d.kategori}&lt;/p&gt;
+        &lt;/article&gt;
+      `
+      )
+      .join("");
+  }
+
+  filterButtons.forEach((btn) =&gt; {
+    btn.addEventListener("click", () =&gt; {
+      filterButtons.forEach((b) =&gt; b.setAttribute("aria-pressed", String(b === btn)));
+      renderProyek(btn.dataset.kategori || "Semua");
+    });
+  });
+
+  // Render awal saat halaman dimuat
+  renderProyek("Semua");
+
+  // 3. Validasi &amp; Pengiriman Formulir Kontak
+  const formKontak = document.getElementById("formKontak");
+  const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  formKontak.addEventListener("submit", (e) =&gt; {
+    e.preventDefault();
+
+    const nama = document.getElementById("namaPengirim").value.trim();
+    const email = document.getElementById("emailPengirim").value.trim();
+    const pesan = document.getElementById("pesanPengirim").value.trim();
+    const status = document.getElementById("statusKontak");
+
+    if (!nama || !email || !pesan) {
+      status.textContent = "Semua field wajib diisi dan tidak boleh hanya spasi.";
+      return;
+    }
+
+    if (!polaEmail.test(email)) {
+      status.textContent = "Format email tidak valid (contoh: nama@domain.com).";
+      return;
+    }
+
+    if (pesan.length &lt; 10) {
+      status.textContent = "Pesan minimal terdiri dari 10 karakter.";
+      return;
+    }
+
+    status.textContent = `Pesan terkirim dari ${nama}.`;
+    formKontak.reset();
+  });
+&lt;/script&gt;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="bagian" aria-labelledby="judul-kontak">
+      <div class="kontainer">
+        <div class="bagian-header">
+          <span class="bagian-label">Kolaborasi &amp; Diskusi</span>
+          <h2 id="judul-kontak" class="bagian-judul">Hubungi Saya</h2>
+          <p class="bagian-subjudul">
+            Tertarik berdiskusi mengenai proyek pengembangan web, kerja praktik, atau kolaborasi akademik? Silakan kirim pesan melalui formulir berikut.
+          </p>
+        </div>
+        <div class="kontak-grid">
+          <form id="formKontak" class="formulir-kontak" novalidate>
+            <div id="statusFormulir" class="notifikasi-form" role="status" aria-live="polite" hidden></div>
+            <div class="grup-input">
+              <label for="inputNama">Nama Lengkap</label>
+              <input
+                type="text"
+                id="inputNama"
+                name="nama"
+                class="kontrol-input"
+                placeholder="Contoh: Rahmat Hidayat"
+                autocomplete="name"
+                required
+                aria-describedby="errorNama"
+              />
+              <span id="errorNama" class="pesan-error-field" aria-live="polite"></span>
+            </div>
+            <div class="grup-input">
+              <label for="inputEmail">Alamat Email</label>
+              <input
+                type="email"
+                id="inputEmail"
+                name="email"
+                class="kontrol-input"
+                placeholder="nama@domain.ac.id"
+                autocomplete="email"
+                required
+                aria-describedby="errorEmail"
+              />
+              <span id="errorEmail" class="pesan-error-field" aria-live="polite"></span>
+            </div>
+            <div class="grup-input">
+              <label for="inputPesan">Pesan atau Kebutuhan Proyek</label>
+              <textarea
+                id="inputPesan"
+                name="pesan"
+                rows="4"
+                class="kontrol-input"
+                placeholder="Tuliskan detail pesan Anda minimal 15 karakter..."
+                required
+                aria-describedby="errorPesan"
+              ></textarea>
+              <span id="errorPesan" class="pesan-error-field" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="tombol tombol-utama">Kirim Pesan Sekarang</button>
+          </form>
+
+          <aside class="panel-info" aria-label="Informasi Kontak Profesional">
+            <h3>Informasi Kontak &amp; Tautan</h3>
+            <p>Anda juga dapat menghubungi saya secara langsung melalui saluran akademik dan repositori berikut:</p>
+            <ul class="daftar-kontak-info">
+              <li>
+                <span>Institusi Pendidikan</span>
+                <strong>D3 Manajemen Informatika — Universitas Mahaputra Muhammad Yamin (UMMY)</strong>
+              </li>
+              <li>
+                <span>Email Akademik / Profesional</span>
+                <a href="mailto:fiskaapria@gmail.com">fiskaapria@gmail.com</a>
+              </li>
+              <li>
+                <span>Repositori GitHub</span>
+                <a href="https://github.com/fiskaapria-web/tugas1web.git" target="_blank" rel="noopener noreferrer">github.com/fiskaapria-web/tugas1web.git</a>
+              </li>
+              <li>
+                <span>Lokasi</span>
+                <strong>Kota Solok, Sumatera Barat</strong>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="kontainer footer-inner">
+      <div>
+        <p style="margin: 0; font-weight: 700; color: #ffffff;">
+          &copy; 2026 Fiska &mdash; D3 Manajemen Informatika UMMY
+        </p>
+        <p style="margin: 0.25rem 0 0; font-size: 0.88rem; color: #cbd5e1;">
+          Dibangun dengan HTML5 Semantik, CSS3 Custom Properties, Flexbox, Grid &amp; Vanilla JavaScript.
+        </p>
+      </div>
+      <nav class="footer-tautan" aria-label="Tautan Media Sosial dan Repositori">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#beranda">Kembali ke Atas &uarr;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL DETAIL PROYEK (AKSESIBEL)
+       ======================================================================== -->
+  <div
+    id="modalProyek"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalJudul"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span id="modalKategori" class="kartu-kategori">Kategori</span>
+          <h3 id="modalJudul" class="modal-judul">Judul Proyek</h3>
+        </div>
+        <button
+          type="button"
+          id="tutupModalBtn"
+          class="tombol-tutup-modal"
+          aria-label="Tutup jendela detail proyek"
+        >
+          Tutup &times;
+        </button>
+      </div>
+      <div class="modal-blok">
+        <h4>Latar Belakang Masalah</h4>
+        <p id="modalMasalah"></p>
+      </div>
+      <div class="modal-blok">
+        <h4>Solusi yang Dikembangkan</h4>
+        <p id="modalSolusi"></p>
+      </div>
+      <div class="modal-blok">
+        <h4>Fitur Utama</h4>
+        <ul id="modalFitur"></ul>
+      </div>
+      <div class="modal-blok">
+        <h4>Teknologi (Tech Stack)</h4>
+        <ul id="modalStack" class="stack-list"></ul>
+      </div>
+      <div class="modal-footer">
+        <a
+          id="modalTautanKode"
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tombol tombol-sekunder"
+        >
+          Lihat Repositori Kode
+        </a>
+        <button type="button" id="tutupModalFooterBtn" class="tombol tombol-utama">
+          Selesai Membaca
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT INTERAKTIF: NAVIGASI MOBILE, FILTER, MODAL & VALIDASI FORM
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. DATA RINCIAN PROYEK UNTUK MODAL DETAIL
+         ---------------------------------------------------------------------- */
+      const dataProyek = {
+        "kandang-iot": {
+          kategori: "Web & IoT",
+          judul: "Dashboard Monitoring Kandang Ayam Pintar IoT",
+          masalah:
+            "Peternak unggas skala menengah kesulitan memantau fluktuasi suhu, kelembapan udara, dan konsentrasi gas amonia secara berkala, terutama pada malam hari atau cuaca ekstrem yang berisiko menurunkan kesehatan ayam.",
+          solusi:
+            "Merancang antarmuka dashboard web berbasis komponen kartu metrik dan indikator status visual yang menerima data JSON dari mikrokontroler ESP32, lengkap dengan peringatan otomatis saat parameter melewati ambang aman.",
+          fitur: [
+            "Panel metrik suhu (°C), kelembapan (%), dan kadar amonia (ppm) dengan kode warna status.",
+            "Riwayat pembacaan sensor terbaru dalam tampilan tabel responsif.",
+            "Simulasi mode pembaruan data otomatis dan peringatan batas kritis."
+          ],
+          stack: ["HTML5 Semantik", "CSS3 Grid & Custom Properties", "JavaScript Fetch API", "ESP32 REST JSON"],
+          kodeUrl: "https://github.com"
+        },
+        "kasir-inventori": {
+          kategori: "JavaScript",
+          judul: "Aplikasi Kasir & Inventori Toko Sederhana",
+          masalah:
+            "Pengelolaan transaksi harian di toko kelontong masih menggunakan nota tulis tangan sehingga penghitungan kembalian lambat dan stok barang sering tidak sinkron dengan penjualan.",
+          solusi:
+            "Membangun aplikasi web Point of Sale (POS) ringan berbasis manipulasi DOM JavaScript yang menghitung subtotal, diskon, dan kembalian secara instan serta memperbarui stok barang otomatis.",
+          fitur: [
+            "Pencarian cepat katalog barang dan penambahan item ke keranjang belanja.",
+            "Kalkulasi otomatis total belanja, pajak/diskon, dan uang kembalian.",
+            "Penyimpanan riwayat transaksi serta sinkronisasi stok menggunakan LocalStorage."
+          ],
+          stack: ["JavaScript ES6+ DOM", "CSS3 Flexbox", "Web LocalStorage", "Perancangan Tabel SQL"],
+          kodeUrl: "https://github.com"
+        },
+        "katalog-umkm": {
+          kategori: "HTML/CSS",
+          judul: "Landing Page Profil UMKM & Katalog Produk",
+          masalah:
+            "Pelaku usaha kuliner dan kerajinan lokal di Solok membutuhkan media promosi daring yang ringan diakses lewat ponsel pelanggan tanpa harus menginstal aplikasi tambahan.",
+          solusi:
+            "Menyusun halaman profil UMKM berstruktur HTML5 semantik dengan tata letak CSS Grid adaptif mulai dari layar 360px hingga desktop, dilengkapi tombol pemesanan langsung menuju WhatsApp.",
+          fitur: [
+            "Tata letak kartu produk adaptif tanpa overflow horizontal pada layar kecil.",
+            "Informasi harga, varian produk, dan jam operasional yang terstruktur jelas.",
+            "Tautan pemesanan cepat terformat otomatis ke aplikasi pesan pelanggan."
+          ],
+          stack: ["HTML5 Semantik", "CSS3 Custom Properties", "CSS Grid & Flexbox", "Kontras Aksesibel"],
+          kodeUrl: "https://github.com"
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. TOGGLE MENU NAVIGASI LAYAR KECIL
+         ---------------------------------------------------------------------- */
+      const menuToggle = document.getElementById("menuToggle");
+      const navMenu = document.getElementById("navMenu");
+      const navLinks = navMenu.querySelectorAll(".nav-link");
+
+      function setMenuTerbuka(terbuka) {
+        menuToggle.setAttribute("aria-expanded", String(terbuka));
+        menuToggle.setAttribute(
+          "aria-label",
+          terbuka ? "Tutup menu navigasi" : "Buka menu navigasi"
+        );
+        navMenu.classList.toggle("terbuka", terbuka);
+      }
+
+      menuToggle.addEventListener("click", function () {
+        const sedangTerbuka = menuToggle.getAttribute("aria-expanded") === "true";
+        setMenuTerbuka(!sedangTerbuka);
+      });
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenuTerbuka(false);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. FILTER KATEGORI PROYEK DINAMIS
+         ---------------------------------------------------------------------- */
+      const tombolFilters = document.querySelectorAll(".tombol-filter");
+      const kartuProyekList = document.querySelectorAll(".kartu-proyek");
+      const pesanKosong = document.getElementById("pesanKosong");
+
+      tombolFilters.forEach(function (tombol) {
+        tombol.addEventListener("click", function () {
+          const kategoriDipilih = tombol.getAttribute("data-filter");
+          tombolFilters.forEach(function (btn) {
+            btn.setAttribute("aria-pressed", String(btn === tombol));
+          });
+          let jumlahTampil = 0;
+          kartuProyekList.forEach(function (kartu) {
+            const kategoriKartu = kartu.getAttribute("data-kategori") || "";
+            const cocok =
+              kategoriDipilih === "semua" ||
+              kategoriKartu.split(" ").includes(kategoriDipilih);
+            kartu.hidden = !cocok;
+            if (cocok) {
+              jumlahTampil += 1;
+            }
+          });
+          pesanKosong.hidden = jumlahTampil > 0;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. MODAL DETAIL PROYEK (KLIK KARTU/TOMBOL, BACKDROP, ESCAPE)
+         ---------------------------------------------------------------------- */
+      const modalProyek = document.getElementById("modalProyek");
+      const modalKategori = document.getElementById("modalKategori");
+      const modalJudul = document.getElementById("modalJudul");
+      const modalMasalah = document.getElementById("modalMasalah");
+      const modalSolusi = document.getElementById("modalSolusi");
+      const modalFitur = document.getElementById("modalFitur");
+      const modalStack = document.getElementById("modalStack");
+      const modalTautanKode = document.getElementById("modalTautanKode");
+      const tutupModalBtn = document.getElementById("tutupModalBtn");
+      const tutupModalFooterBtn = document.getElementById("tutupModalFooterBtn");
+      let elemenFokusTerakhir = null;
+
+      function bukaModalProyek(proyekId) {
+        const detail = dataProyek[proyekId];
+        if (!detail) return;
+        elemenFokusTerakhir = document.activeElement;
+        modalKategori.textContent = detail.kategori;
+        modalJudul.textContent = detail.judul;
+        modalMasalah.textContent = detail.masalah;
+        modalSolusi.textContent = detail.solusi;
+        modalTautanKode.href = detail.kodeUrl;
+
+        modalFitur.innerHTML = "";
+        detail.fitur.forEach(function (item) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          modalFitur.appendChild(li);
+        });
+
+        modalStack.innerHTML = "";
+        detail.stack.forEach(function (tech) {
+          const li = document.createElement("li");
+          li.className = "stack-item";
+          li.textContent = tech;
+          modalStack.appendChild(li);
+        });
+
+        modalProyek.hidden = false;
+        document.body.style.overflow = "hidden";
+        tutupModalBtn.focus();
+      }
+
+      function tutupModalProyek() {
+        if (modalProyek.hidden) return;
+        modalProyek.hidden = true;
+        document.body.style.overflow = "";
+        if (elemenFokusTerakhir && typeof elemenFokusTerakhir.focus === "function") {
+          elemenFokusTerakhir.focus();
+        }
+      }
+
+      kartuProyekList.forEach(function (kartu) {
+        kartu.addEventListener("click", function (event) {
+          const tautanEksternal = event.target.closest('a[target="_blank"]');
+          if (tautanEksternal) return;
+          if (event.target.closest("[data-buka-modal]")) {
+            event.preventDefault();
+          }
+          const proyekId = kartu.getAttribute("data-proyek-id");
+          bukaModalProyek(proyekId);
+        });
+      });
+
+      tutupModalBtn.addEventListener("click", tutupModalProyek);
+      tutupModalFooterBtn.addEventListener("click", tutupModalProyek);
+
+      modalProyek.addEventListener("click", function (event) {
+        if (event.target === modalProyek) {
+          tutupModalProyek();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          if (!modalProyek.hidden) {
+            tutupModalProyek();
+          } else if (menuToggle.getAttribute("aria-expanded") === "true") {
+            setMenuTerbuka(false);
+            menuToggle.focus();
+          }
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. VALIDASI FORMULIR KONTAK ON-PAGE (TANPA ALERT)
+         ---------------------------------------------------------------------- */
+      const formKontak = document.getElementById("formKontak");
+      const inputNama = document.getElementById("inputNama");
+      const inputEmail = document.getElementById("inputEmail");
+      const inputPesan = document.getElementById("inputPesan");
+      const errorNama = document.getElementById("errorNama");
+      const errorEmail = document.getElementById("errorEmail");
+      const errorPesan = document.getElementById("errorPesan");
+      const statusFormulir = document.getElementById("statusFormulir");
+      const polaEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      function aturErrorField(inputEl, errorEl, pesan) {
+        errorEl.textContent = pesan;
+        inputEl.setAttribute("aria-invalid", pesan ? "true" : "false");
+      }
+
+      function validasiNama() {
+        const nilai = inputNama.value.trim();
+        if (!nilai) {
+          aturErrorField(inputNama, errorNama, "Nama lengkap wajib diisi.");
+          return false;
+        }
+        if (nilai.length < 3) {
+          aturErrorField(inputNama, errorNama, "Nama minimal terdiri dari 3 karakter.");
+          return false;
+        }
+        aturErrorField(inputNama, errorNama, "");
+        return true;
+      }
+
+      function validasiEmail() {
+        const nilai = inputEmail.value.trim();
+        if (!nilai) {
+          aturErrorField(inputEmail, errorEmail, "Alamat email wajib diisi.");
+          return false;
+        }
+        if (!polaEmail.test(nilai)) {
+          aturErrorField(
+            inputEmail,
+            errorEmail,
+            "Masukkan format email yang valid (contoh: nama@domain.com)."
+          );
+          return false;
+        }
+        aturErrorField(inputEmail, errorEmail, "");
+        return true;
+      }
+
+      function validasiPesan() {
+        const nilai = inputPesan.value.trim();
+        if (!nilai) {
+          aturErrorField(inputPesan, errorPesan, "Isi pesan tidak boleh kosong.");
+          return false;
+        }
+        if (nilai.length < 15) {
+          aturErrorField(
+            inputPesan,
+            errorPesan,
+            "Pesan terlalu singkat. Mohon tuliskan minimal 15 karakter."
+          );
+          return false;
+        }
+        aturErrorField(inputPesan, errorPesan, "");
+        return true;
+      }
+
+      inputNama.addEventListener("input", validasiNama);
+      inputEmail.addEventListener("input", validasiEmail);
+      inputPesan.addEventListener("input", validasiPesan);
+
+      formKontak.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const namaValid = validasiNama();
+        const emailValid = validasiEmail();
+        const pesanValid = validasiPesan();
+
+        if (!namaValid || !emailValid || !pesanValid) {
+          statusFormulir.hidden = false;
+          statusFormulir.className = "notifikasi-form notifikasi-galat";
+          statusFormulir.textContent =
+            "Pengiriman gagal. Mohon periksa kembali kolom yang ditandai merah di bawah ini.";
+          if (!namaValid) inputNama.focus();
+          else if (!emailValid) inputEmail.focus();
+          else inputPesan.focus();
+          return;
+        }
+
+        const namaPengirim = inputNama.value.trim();
+        statusFormulir.hidden = false;
+        statusFormulir.className = "notifikasi-form notifikasi-sukses";
+        statusFormulir.textContent =
+          "Terima kasih, " +
+          namaPengirim +
+          "! Pesan Anda telah berhasil divalidasi dan terkirim. Saya akan segera menghubungi Anda kembali.";
+        formKontak.reset();
+        [inputNama, inputEmail, inputPesan].forEach(function (el) {
+          el.setAttribute("aria-invalid", "false");
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. LOOP MULUS BACKGROUND SLIDER FOTO KE KIRI
+         ---------------------------------------------------------------------- */
+      const heroBgTrack = document.getElementById("heroBgTrack");
+      if (heroBgTrack && heroBgTrack.children.length > 0) {
+        const salinanSlide = Array.from(heroBgTrack.children).map(function (el) {
+          return el.cloneNode(true);
+        });
+        salinanSlide.forEach(function (clone) {
+          heroBgTrack.appendChild(clone);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
